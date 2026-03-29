@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Logger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ── Sidebar ─────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">ChatLogger</span>
+      </div>
+
+      <div class="sidebar-stats" id="statsPanel">
+        <div class="stat-chip"><span id="statSessions">—</span><small>sessions</small></div>
+        <div class="stat-chip"><span id="statMessages">—</span><small>messages</small></div>
+      </div>
+
+      <div class="session-controls">
+        <input id="newSessionName" class="inp" type="text" placeholder="New session name…"/>
+        <button class="btn btn-primary" onclick="createSession()">+ Create</button>
+      </div>
+
+      <div class="search-bar">
+        <input id="searchInput" class="inp" type="text" placeholder="Search messages…"/>
+        <button class="btn btn-ghost" onclick="searchMessages()">⌕</button>
+      </div>
+
+      <div class="session-list" id="sessionList">
+        <div class="empty-hint">Loading…</div>
+      </div>
+    </aside>
+
+    <!-- ── Main panel ──────────────────────────── -->
+    <main class="main-panel">
+      <!-- Dashboard / welcome -->
+      <section class="dashboard" id="dashboardView">
+        <div class="dash-hero">
+          <h1>Chat Logger<br/><em>System</em></h1>
+          <p>A full-stack logging platform built with <strong>Python · Flask · SQLite · REST API</strong></p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="fc-icon">📁</span>
+            <h3>Sessions</h3>
+            <p>Organise conversations into named sessions. Create, rename, or delete at any time.</p>
+          </div>
+          <div class="feature-card">
+            <span class="fc-icon">💬</span>
+            <h3>Messages</h3>
+            <p>Log <em>user</em>, <em>assistant</em>, and <em>system</em> messages with accurate timestamps.</p>
+          </div>
+          <div class="feature-card">
+            <span class="fc-icon">🔍</span>
+            <h3>Search</h3>
+            <p>Full-text search across all messages in every session instantly.</p>
+          </div>
+          <div class="feature-card">
+            <span class="fc-icon">📊</span>
+            <h3>Analytics</h3>
+            <p>Live stats for total sessions and message breakdowns by role.</p>
+          </div>
+        </div>
+        <div class="stack-pills">
+          <span class="pill">Python 3</span><span class="pill">Flask</span>
+          <span class="pill">SQLAlchemy</span><span class="pill">SQLite</span>
+          <span class="pill">REST API</span><span class="pill">Jinja2</span>
+          <span class="pill">Vanilla JS</span>
+        </div>
+      </section>
+
+      <!-- Session chat view -->
+      <section class="chat-view hidden" id="chatView">
+        <div class="chat-header">
+          <div>
+            <h2 id="chatTitle">Session</h2>
+            <span class="chat-meta" id="chatMeta"></span>
+          </div>
+          <div class="chat-header-actions">
+            <button class="btn btn-ghost" onclick="renameSession()">✏ Rename</button>
+            <button class="btn btn-danger" onclick="deleteSession()">✕ Delete</button>
+          </div>
+        </div>
+
+        <div class="messages-area" id="messagesArea">
+          <div class="empty-hint">No messages yet. Add one below.</div>
+        </div>
+
+        <div class="compose-bar">
+          <select id="roleSelect" class="inp role-select">
+            <option value="user">User</option>
+            <option value="assistant">Assistant</option>
+            <option value="system">System</option>
+          </select>
+          <textarea id="msgContent" class="inp msg-input" rows="2"
+                    placeholder="Type a message…"
+                    onkeydown="handleEnter(event)"></textarea>
+          <button class="btn btn-primary send-btn" onclick="sendMessage()">Send ↵</button>
+        </div>
+      </section>
+
+      <!-- Search results view -->
+      <section class="search-view hidden" id="searchView">
+        <div class="chat-header">
+          <h2>Search Results</h2>
+          <button class="btn btn-ghost" onclick="closeSearch()">← Back</button>
+        </div>
+        <div id="searchResults" class="messages-area"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
